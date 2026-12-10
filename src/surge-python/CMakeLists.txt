@@ -10,6 +10,10 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
   surge::surge-common
   )
 
+if(APPLE)
+  target_link_libraries(${PROJECT_NAME} PRIVATE "-framework AppKit")
+endif()
+
 if(UNIX AND NOT APPLE)
   find_package(Threads REQUIRED)
 
